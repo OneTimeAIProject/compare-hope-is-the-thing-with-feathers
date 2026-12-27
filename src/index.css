@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+  --font-sans: "Noto Sans SC", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-paper: #FAF7F2;
+  --color-paper-warm: #F3ECE1;
+  --color-paper-deep: #EAE0D0;
+  --color-ink: #1E2430;
+  --color-ink-muted: #5A6270;
+  --color-ink-soft: #7F8694;
+  --color-border-warm: #E5DAC8;
+
+  --color-orig: #2B4C7E;
+  --color-orig-bright: #3B66A8;
+  --color-orig-soft: #ECF2FA;
+
+  --color-lowf: #C87D28;
+  --color-lowf-bright: #DF8D2C;
+  --color-lowf-soft: #FDF3E3;
+
+  --color-sage: #2D7D6F;
+  --color-sage-soft: #E8F4F1;
+  --color-coral: #C94A4A;
+  --color-coral-soft: #FCECEC;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+/* Editorial warm grain subtle texture */
+.paper-texture {
+  background-image:
+    radial-gradient(at 15% 10%, rgba(200, 125, 40, 0.06) 0px, transparent 55%),
+    radial-gradient(at 88% 15%, rgba(43, 76, 126, 0.06) 0px, transparent 50%),
+    radial-gradient(at 50% 85%, rgba(200, 125, 40, 0.04) 0px, transparent 60%);
+}
+
+/* Custom warm range sliders */
+input[type="range"].editorial-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: #E5DAC8;
+  outline: none;
+}
+
+input[type="range"].editorial-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #1E2430;
+  border: 2px solid #FAF7F2;
+  box-shadow: 0 2px 6px rgba(30, 36, 48, 0.25);
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+input[type="range"].editorial-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+input[type="range"].editorial-slider.slider-amber::-webkit-slider-thumb {
+  background: #C87D28;
+}
+
+input[type="range"].editorial-slider.slider-indigo::-webkit-slider-thumb {
+  background: #2B4C7E;
+}
+
+/* Subtle horizontal scrollbar styling for tables/strips */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F3ECE1;
+}
+::-webkit-scrollbar-thumb {
+  background: #D4C5AE;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B9A587;
+}
