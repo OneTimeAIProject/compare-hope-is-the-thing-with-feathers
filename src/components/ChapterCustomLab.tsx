@@ -28,7 +28,7 @@ import {
 } from '../audio/lowFreqOptimizer';
 import type { OptimizerWorkerMessage, OptimizerWorkerRequest } from '../audio/optimizerWorker';
 import { encodeAudioBufferToWav } from '../audio/wavEncoder';
-import { formatFreq, formatSignedDb, formatTime } from '../data/analysis';
+import { formatFreq, formatSignedDb, formatTime, resolvePublicUrl } from '../data/analysis';
 import type { HearingSimMode, TrackMode } from '../types/audio';
 import { ChapterHeader, EditorialCallout, SoundCueBadge } from './EditorialUI';
 import { DualWaveformCanvas, SpectrogramViewer } from './SpectrogramCanvas';
@@ -64,21 +64,21 @@ const DEMO_SAMPLES = [
     id: 'climax_outro',
     label: '试跑示例 · 终章到尾声原版 (25s)',
     fileName: '希望有羽毛和翅膀_终章到尾声_原版.flac',
-    url: '/audio/slices/climax_outro_orig.flac',
+    url: resolvePublicUrl('/audio/slices/climax_outro_orig.flac'),
     badge: '13 dB 响度悬崖',
   },
   {
     id: 'intro',
     label: '试跑示例 · 静谧前奏原版 (18s)',
     fileName: '希望有羽毛和翅膀_静谧前奏_原版.flac',
-    url: '/audio/slices/intro_orig.flac',
+    url: resolvePublicUrl('/audio/slices/intro_orig.flac'),
     badge: '极弱音考验',
   },
   {
     id: 'bridge',
     label: '试跑示例 · 静谧桥段原版 (20s)',
     fileName: '希望有羽毛和翅膀_静谧桥段_原版.flac',
-    url: '/audio/slices/bridge_orig.flac',
+    url: resolvePublicUrl('/audio/slices/bridge_orig.flac'),
     badge: '中低频聚焦',
   },
 ];

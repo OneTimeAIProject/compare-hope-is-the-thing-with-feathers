@@ -1,7 +1,29 @@
 import rawData from './audioAnalysis.json';
 import type { AudioAnalysisData } from '../types/audio';
 
-export const analysisData = rawData as unknown as AudioAnalysisData;
+export function resolvePublicUrl(url: string): string {
+  if (!url.startsWith('/')) return url;
+  const base = import.meta.env.BASE_URL || '/';
+  return `${base.replace(/\/+$/, '')}${url}`;
+}
+
+const parsedData = rawData as unknown as AudioAnalysisData;
+
+export const analysisData: AudioAnalysisData = {
+  ...parsedData,
+  meta: {
+    ...parsedData.meta,
+    fullOrigUrl: resolvePublicUrl(parsedData.meta.fullOrigUrl),
+    fullLowfUrl: resolvePublicUrl(parsedData.meta.fullLowfUrl),
+    coverOrigUrl: resolvePublicUrl(parsedData.meta.coverOrigUrl),
+    coverLowfUrl: resolvePublicUrl(parsedData.meta.coverLowfUrl),
+  },
+  slices: parsedData.slices.map((slice) => ({
+    ...slice,
+    origUrl: resolvePublicUrl(slice.origUrl),
+    lowfUrl: resolvePublicUrl(slice.lowfUrl),
+  })),
+};
 
 export function formatTime(sec: number): string {
   const s = Math.max(0, Math.floor(sec));
